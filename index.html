@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Hi — A little hello</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { paper: '#f8f7f4', ink: '#252823', green: '#42634b' },
+          fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Manrope', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hello-card { background: radial-gradient(ellipse at 50% 100%, #dce8cf 0%, #eef0e6 48%, #f0eee7 100%); }
+    .wave { display: inline-block; transform-origin: 75% 75%; }
+    .waving { animation: wave 1.2s ease-in-out; }
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      20%, 60% { transform: rotate(20deg); }
+      40%, 80% { transform: rotate(-10deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+    <header class="flex items-center justify-between py-7 sm:py-9">
+      <a href="./" class="font-display font-extrabold text-3xl tracking-tight" aria-label="Hi homepage">hi<span class="text-green">.</span></a>
+      <span class="flex items-center gap-2 text-xs sm:text-sm text-stone-500">
+        <span class="h-2 w-2 rounded-full bg-green"></span>
+        A good place to start
+      </span>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center py-10 sm:py-16">
+      <section class="w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="max-w-lg">
+          <p class="text-xs tracking-[0.2em] uppercase font-semibold text-green mb-6">Nothing fancy. Just a hello.</p>
+          <h1 class="font-display text-7xl sm:text-8xl lg:text-9xl font-semibold tracking-[-0.075em] leading-none">Hi there<span class="text-green">.</span></h1>
+          <p class="mt-7 text-lg sm:text-xl leading-relaxed text-stone-500 max-w-sm">
+            Glad you stopped by. Make yourself at home.
+          </p>
+          <button id="hello-button" type="button" class="mt-9 inline-flex items-center gap-5 bg-ink text-white px-6 py-4 rounded-full text-sm font-medium hover:bg-green transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
+            <span id="button-label">Say hi back</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p id="reply" class="mt-4 text-sm text-green min-h-5" aria-live="polite"></p>
+        </div>
+
+        <div class="hello-card rounded-[2rem] sm:rounded-[3rem] aspect-square max-h-[510px] w-full relative flex flex-col items-center justify-center overflow-hidden">
+          <div class="absolute top-7 left-7 flex items-center gap-2 text-xs text-green">
+            <span class="w-1.5 h-1.5 rounded-full bg-green"></span>
+            Good vibes only
+          </div>
+          <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-white/60"></div>
+          <div class="absolute w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-white/35"></div>
+          <span id="wave" class="wave relative text-[110px] sm:text-[140px] leading-none select-none" role="img" aria-label="Waving hand">👋</span>
+          <p class="absolute bottom-8 text-xs uppercase tracking-[0.2em] text-green/75">A little hello goes a long way</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-stone-200 py-6 flex flex-wrap justify-between gap-3 text-xs text-stone-500">
+      <p>A simple page. A warm welcome.</p>
+      <p>Made for a little connection.</p>
+    </footer>
+  </div>
+  <script>
+    const button = document.getElementById('hello-button');
+    const wave = document.getElementById('wave');
+    button.addEventListener('click', () => {
+      wave.classList.remove('waving');
+      void wave.offsetWidth;
+      wave.classList.add('waving');
+      document.getElementById('button-label').textContent = 'Hi, friend!';
+      document.getElementById('reply').textContent = 'Hope your day is a good one.';
+    });
+  </script>
+</body>
+</html>
